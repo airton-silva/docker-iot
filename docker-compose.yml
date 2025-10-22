@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  iot-env:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./workspace:/home/iotuser/workspace
+      - ./install-platformio-ide.sh:/home/iotuser/install-platformio-ide.sh
+    working_dir: /home/iotuser
+    environment:
+      - PUID=1000
+      - PGID=1000
+    restart: unless-stopped
+    command: >
+      sh -c "
+        chmod +x /home/iotuser/install-platformio-ide.sh &&
+        code-server &
+        /home/iotuser/install-platformio-ide.sh
+      "

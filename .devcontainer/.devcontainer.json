@@ -1,0 +1,14 @@
+{
+  "name": "IoT Environment",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "iot-env",
+  "workspaceFolder": "/home/iotuser/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "platformio.platformio-ide"
+      ]
+    }
+  }
+}
